@@ -18,7 +18,38 @@ function ChatMentor() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
-  
+
+  const [chatSessions, setChatSessions] = useState([]);
+
+  async function loadSessions() {
+    try {
+      const user = JSON.parse(
+        localStorage.getItem("novaUser") || "null"
+      );
+
+      if (!user?.userId) return;
+
+      const response = await fetch(
+        `http://localhost:5000/api/chat/sessions?userId=${user.userId}`
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Could not load sessions.");
+      }
+
+      setChatSessions(data.sessions);
+
+    } catch (error) {
+      console.error("Sessions loading error:", error.message);
+    }
+  }
+
+  useEffect(() => {
+    loadSessions();
+  }, []);
+
 
   useEffect(() => {
     try {
