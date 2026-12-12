@@ -49,7 +49,36 @@ function ChatMentor() {
   useEffect(() => {
     loadSessions();
   }, []);
+function startNewChat() {
+  setSessionId(null);
+  setMessages([]);
 
+  const user = JSON.parse(
+    localStorage.getItem("novaUser") || "null"
+  );
+
+  if (user?.userId) {
+    localStorage.removeItem(
+      `novaai_mentor_session_${user.userId}`
+    );
+  }
+}
+
+function openChat(id) {
+  setMessages([]);
+  setSessionId(id);
+
+  const user = JSON.parse(
+    localStorage.getItem("novaUser") || "null"
+  );
+
+  if (user?.userId) {
+    localStorage.setItem(
+      `novaai_mentor_session_${user.userId}`,
+      id
+    );
+  }
+}
 
   useEffect(() => {
     try {
